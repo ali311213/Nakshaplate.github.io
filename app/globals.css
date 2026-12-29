@@ -1,0 +1,24 @@
+:root { --ink:#1f1a17; --paper:#faf6ef; --card:#fff; --line:#e7ddcd; --brand:#9a3412; --gold:#b7791f; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, "Noto Sans Bengali", "Hind Siliguri", sans-serif; background:var(--paper); color:var(--ink); line-height:1.5; }
+header { display:flex; justify-content:space-between; align-items:center; padding:.75rem 1rem; border-bottom:1px solid var(--line); background:var(--card); }
+.brand { font: 700 1.3rem Georgia, serif; color:var(--ink); text-decoration:none; } .brand em { color:var(--brand); }
+main { max-width:60rem; margin:0 auto; padding:1.25rem 1rem 8rem; }
+h1,h2 { font-family: Georgia, "Noto Serif Bengali", serif; line-height:1.2; } h2 { margin-top:2rem; }
+a { color:var(--brand); }
+input,select,textarea,button { font:inherit; padding:.6rem .8rem; border-radius:.6rem; border:1px solid var(--line); background:var(--card); max-width:100%; }
+button { background:var(--brand); border-color:var(--brand); color:#fff; cursor:pointer; font-weight:600; }
+button.ghost { background:transparent; color:var(--brand); } button:disabled { opacity:.5; }
+:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0; }
+.stack { display:grid; grid-template-columns:minmax(0,1fr); gap:.5rem; max-width:28rem; }
+.stack input { width:100%; min-width:0; }
+.stack input[type=checkbox] { width:auto; }
+.grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(16rem,1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1rem; box-shadow:0 2px 10px rgb(60 40 20 / .05); }
+.card img.photo { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:.7rem; }
+.cover { width:100%; height:12rem; object-fit:cover; border-radius:1rem; } .logo { width:4rem; height:4rem; object-fit:cover; border-radius:50%; }
+.stat { font-size:3rem; font-weight:700; color:var(--brand); }
+.error { background:#fdecea; border:1px solid #f0b4ac; padding:.75rem 1rem; border-radius:.6rem; }
+.muted { color:#6f645a; font-size:.9rem; }
+.cart { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:2px solid var(--brand); padding:.75rem 1rem; max-height:45vh; overflow:auto; }
