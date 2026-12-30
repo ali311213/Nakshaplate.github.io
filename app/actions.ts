@@ -104,3 +104,35 @@ export async function placeOrder(token: string, items: { dish: string; qty: numb
   const { data, error } = await db.rpc('place_order', { p_token: token, p_items: items });
   return error ? { error: error.message } : { id: data as string };
 }
+
+
+export async function saveMenuTheme(f: FormData) {
+  const preset = s(f, 'preset');
+  const background = s(f, 'background');
+  const primary = s(f, 'primary');
+  const card = s(f, 'card');
+
+  const validPresets = [
+    'classic', 'dark', 'green', 'ocean', 'pink'
+  ];
+
+  const validColor = /^#[0-9a-fA-F]{6}$/;
+
+  if (
+    !validPresets.includes(preset) ||
+    !validColor.test(background) ||
+    !validColor.test(primary) ||
+    !validColor.test(card)
+  ) {
+    done(f, { message: 'Invalid theme settings' });
+  }
+
+  await rpc(f, 'save_menu_theme', {
+    p_restaurant: s(f, 'id'),
+    p_preset: preset,
+    p_background: background,
+    p_primary: primary,
+    p_card: card,
+  });
+}
+
