@@ -1,10 +1,10 @@
-import MenuThemeEditor from '@/components/MenuThemeEditor';
 import { notFound } from 'next/navigation';
 import { headers } from 'next/headers';
 import QRCode from 'qrcode';
 import { requireUser } from '@/lib/supabase';
 import { getLang, media } from '@/lib/lang';
 import { addRow, addStaff, deleteRow, renew, report, saveBranding, saveDish } from '../../actions';
+import MenuThemeEditor from '@/components/MenuThemeEditor';
 
 export default async function Manage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string }> }) {
   const { id } = await params;
