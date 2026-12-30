@@ -1,3 +1,4 @@
+import MenuThemeEditor from '@/components/MenuThemeEditor';
 import { notFound } from 'next/navigation';
 import { headers } from 'next/headers';
 import QRCode from 'qrcode';
