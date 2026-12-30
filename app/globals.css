@@ -58,3 +58,40 @@ main:has(.panel) { max-width:76rem; }
   .panel nav { display:flex; overflow-x:auto; white-space:nowrap; }
 }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+
+/* Restaurant menu themes */
+
+.menu-theme {
+  min-height: 100vh;
+  padding: 1rem;
+  border-radius: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.menu-theme .card {
+  background: var(--menu-card, #ffffff);
+  color: inherit;
+  border-color: color-mix(in srgb, var(--menu-primary) 15%, transparent);
+}
+
+.menu-theme button:not(.ghost) {
+  background: var(--menu-primary);
+  border-color: var(--menu-primary);
+  color: #ffffff;
+}
+
+.menu-theme a {
+  color: var(--menu-primary);
+}
+
+.menu-theme .cart {
+  background: var(--menu-card, #ffffff);
+  border-top-color: var(--menu-primary);
+  color: var(--menu-primary);
+}
+
+.menu-theme h1,
+.menu-theme h2,
+.menu-theme h3 {
+  color: inherit;
+}
